@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#fdfbf4" />
 <meta name="description" content="Bistrô Mil Folhas — confeitaria artesanal e almoço em Mogi das Cruzes. Mil Folhas individuais todos os dias: morango, pistache, banana com doce de leite e taça merengue." />
 <link rel="icon" href="data:," />
 <title>Bistrô Mil Folhas · Confeitaria artesanal e almoço em Mogi das Cruzes</title>
@@ -11,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
 <style>
-:root{
+:root{ color-scheme:light;
   --bg:#fdfbf4; --bg2:#f4ecd9; --bg-cream:#faf3e3;
   --card:#ffffff; --ink:#1e2416; --ink2:#5e563f;
   --green:#18291c; --green2:#24391f; --green-mid:#2e4423;
@@ -22,11 +23,6 @@
   --shadow:0 30px 70px -28px rgba(24,41,28,.38);
   --shadow-sm:0 16px 40px -18px rgba(24,41,28,.28);
   --r:28px;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#12160e; --bg2:#1a1f13; --bg-cream:#1d2115; --card:#20261a; --ink:#f2ecd9; --ink2:#c9bd9c;
-    --sage-soft:#2b3522; --berry-soft:#33261e; --gold-soft:#3a2f18; --gold-line:rgba(197,160,89,.4);
-    --line:rgba(242,236,217,.16); --shadow:0 30px 70px -28px rgba(0,0,0,.75); --shadow-sm:0 16px 40px -18px rgba(0,0,0,.6); }
 }
 ::selection{background:var(--gold-soft);color:var(--ink)}
 *{box-sizing:border-box}
@@ -49,7 +45,6 @@ section{padding:clamp(72px,9vw,128px) 0}
 .sec-center .lead{margin-left:auto;margin-right:auto}
 .h-big{font-size:clamp(44px,6vw,76px);letter-spacing:-.015em;font-weight:500}
 .h-big em{font-style:italic;font-weight:500;color:var(--green-mid)}
-@media (prefers-color-scheme: dark){.h-big em{color:#a9c08a}}
 .h-big .red{font-style:italic;color:var(--berry)}
 .h-big .gold{font-style:italic;color:var(--gold)}
 .lead{color:var(--ink2);font-size:clamp(17px,1.7vw,19.5px);max-width:58ch;font-weight:300;line-height:1.75}
@@ -62,9 +57,15 @@ section{padding:clamp(72px,9vw,128px) 0}
 .btn{display:inline-flex;align-items:center;gap:14px;border-radius:99px;padding:8px 8px 8px 26px;min-height:54px;
   font-family:"Jost",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
 .btn .arr{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none;letter-spacing:0}
+.arr svg,.dot svg{display:block}
+.btn .arr svg{width:16px;height:16px}
+.ind-body .arr svg{width:17px;height:17px}
+.item .arr svg{width:15px;height:15px}
+.wa-float .dot svg{width:19px;height:19px}
+.nav-cta{display:inline-flex;align-items:center;gap:7px}
+.nav-cta svg{width:13px;height:13px}
 .btn-dark{background:var(--green);color:#f2ecd9}.btn-dark .arr{background:var(--gold);color:#18291c}
 .btn-light{background:transparent;color:var(--ink);border-color:var(--gold-line)}.btn-light .arr{background:var(--green);color:#f2ecd9}
-@media (prefers-color-scheme: dark){.btn-light .arr{background:var(--gold);color:#18291c}}
 .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .btn-gold{background:var(--gold);color:#fffdf4}.btn-gold .arr{background:var(--green);color:#f2ecd9}
 
@@ -73,14 +74,15 @@ section{padding:clamp(72px,9vw,128px) 0}
 nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 .nav-in{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px) saturate(1.2);
   border:1px solid var(--line);border-radius:99px;padding:7px 7px 7px 24px;box-shadow:0 12px 36px -18px rgba(24,41,28,.35)}
-.logo{font-family:"Pinyon Script",cursive;font-size:28px;line-height:1;text-decoration:none;white-space:nowrap;margin-right:auto;color:var(--ink)}
+.logo{font-family:"Pinyon Script",cursive;font-size:28px;line-height:1;text-decoration:none;white-space:nowrap;margin-right:auto;color:var(--ink);flex:0 1 auto;min-width:0;overflow:hidden}
 .logo small{display:block;font-family:"Jost",sans-serif;font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:1px;font-weight:600}
-.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links{display:flex;gap:2px;align-items:center;flex:none;min-width:0}
 .nav-links a{text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;padding:10px 13px;border-radius:99px;white-space:nowrap;transition:background .2s}
 .nav-links a:hover{background:var(--sage-soft)}
-.nav-cta{background:var(--green);color:#f2ecd9!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px!important;padding:12px 18px!important}
-@media(max-width:900px){.nav-links a:not(.nav-cta){display:none}.logo{font-size:23px}.logo small{display:none}.nav-in{padding-left:16px}.nav-cta{font-size:11.5px!important;padding:10px 14px!important}}
-@media(max-width:400px){.logo{font-size:21px}.nav-cta{padding:9px 11px!important}}
+.nav-cta{background:var(--green);color:#f2ecd9!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px!important;padding:12px 18px!important;flex:none;white-space:nowrap}
+@media(max-width:900px){.nav-links a:not(.nav-cta){display:none}.logo{font-size:23px}.logo small{display:none}.nav-in{padding-left:16px;gap:6px}.nav-cta{font-size:11.5px!important;padding:10px 14px!important}}
+@media(max-width:480px){.logo{font-size:20px}.nav-in{padding:6px 6px 6px 14px}.nav-cta{font-size:11px!important;letter-spacing:.04em;padding:9px 12px!important}}
+@media(max-width:360px){.logo{font-size:18px}.nav-cta{padding:8px 10px!important}.nav-cta svg{display:none}}
 
 /* ——— hero ——— */
 .hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(56px,7vw,96px);position:relative}
@@ -92,14 +94,12 @@ nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 .hero-eyebrow{display:flex;align-items:center;gap:14px}
 .hero h1{font-size:clamp(58px,7.8vw,110px);font-weight:500}
 .hero h1 em{color:var(--green-mid);font-style:italic}
-@media (prefers-color-scheme: dark){.hero h1 em{color:#a9c08a}}
 .hero .script{display:block;font-size:clamp(36px,4.6vw,60px);color:var(--berry);margin-top:10px;line-height:1.15}
 .hero .lead{margin-top:20px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .stats{display:flex;gap:clamp(26px,4vw,56px);border-top:1px solid var(--gold-line);margin-top:46px;padding-top:26px;flex-wrap:wrap}
 .stats div{position:relative}
 .stats b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:36px;display:block;line-height:1;color:var(--green)}
-@media (prefers-color-scheme: dark){.stats b{color:var(--ink)}}
 .stats b i{font-style:italic;color:var(--gold);font-weight:500}
 .stats span{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500}
 .hero-media{position:relative;padding:14px 14px 0 14px}
@@ -134,10 +134,10 @@ nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 .ind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:52px}
 .ind-card{background:var(--card);border:1px solid var(--line);border-radius:200px 200px var(--r) var(--r);overflow:hidden;text-align:left;padding:10px 10px 0;cursor:pointer;font:inherit;color:inherit;width:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .ind-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.ind-card .ph{position:relative;overflow:hidden;border-radius:190px 190px 18px 18px}
+.ind-card .ph{display:block;position:relative;overflow:hidden;border-radius:190px 190px 18px 18px}
 .ind-card .ph img{width:100%;height:360px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .ind-card:hover .ph img{transform:scale(1.05)}
-.tag{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:8px 15px;border-radius:99px;border:1px solid var(--gold-line);white-space:nowrap}
+.tag{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:8px 15px;border-radius:99px;border:1px solid var(--gold-line);white-space:nowrap}
 .tag.red{color:var(--berry)}
 .ind-body{padding:24px 26px 28px;display:flex;gap:14px;align-items:flex-start;text-align:center;flex-direction:column;align-items:center}
 .ind-body h3{font-size:32px}
@@ -220,7 +220,6 @@ nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 .hist-card blockquote em{color:var(--berry);font-style:italic}
 .sig{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .sig .script{font-size:44px;color:var(--green)}
-@media (prefers-color-scheme: dark){.sig .script{color:var(--gold-2)}}
 .sig span{color:var(--ink2);font-size:14.5px}
 .hist-media img{width:100%;height:344px;object-fit:cover;border-radius:170px 170px 26px 26px;border:6px solid var(--card);box-shadow:var(--shadow-sm)}
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
@@ -300,6 +299,47 @@ footer a{text-underline-offset:4px}
   border:1px solid rgba(197,160,89,.55);border-radius:99px;padding:8px 22px 8px 8px;box-shadow:var(--shadow);min-height:54px}
 .wa-float .dot{width:38px;height:38px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:17px;letter-spacing:0}
 
+/* ——— mobile polish ——— */
+@media(max-width:640px){
+  section{padding:58px 0}
+  .label{letter-spacing:.18em;font-size:10.5px}
+  .label::before,.label.center::after{width:22px}
+  .h-big{font-size:clamp(35px,9.6vw,44px)}
+  .hero{padding-top:30px}
+  .hero h1{font-size:clamp(45px,12.5vw,58px)}
+  .hero .script{font-size:clamp(31px,9vw,40px)}
+  .hero-main img{height:400px}
+  .hero-inset{bottom:104px;left:0;width:38%}
+  .hero-inset img{height:160px}
+  .chip{max-width:58%;font-size:12.5px;padding:8px 12px 8px 8px;gap:8px}
+  .chip .ic{width:32px;height:32px;font-size:13px}
+  .chip b{font-size:16px}
+  .chip-kg{bottom:12px;right:12px}
+  .badge-rot{top:-4px}
+  .stats{gap:20px 26px;margin-top:36px;padding-top:22px}
+  .stats b{font-size:29px}
+  .hero-ctas .btn{width:100%;justify-content:space-between}
+  .dark{border-radius:30px}
+  .dark::before{inset:10px;border-radius:22px}
+  .festa-imgs img{height:200px}
+  .festa-imgs .wide{height:210px}
+  .duo img{min-height:230px}
+  .quote{padding:24px 22px}
+  .quote p{font-size:23px}
+  .hist-media img{height:260px}
+  .mini{padding:16px}
+  .mini b{font-size:26px}
+  .ind-body{padding:20px 18px 24px}
+  .visit{padding:22px}
+  .hero{padding-bottom:96px}
+  .stats{padding-right:64px}
+  .wa-float{width:54px;height:54px;min-height:54px;padding:0;gap:0;justify-content:center;border-radius:50%;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wa-float .wa-label{display:none}
+  .wa-float .dot{width:40px;height:40px}
+  footer .script{font-size:36px}
+  .lb .prev{left:6px}.lb .next{right:6px}
+}
+
 /* ——— lightbox ——— */
 .lb{position:fixed;inset:0;background:rgba(14,18,10,.94);z-index:100;display:none;place-items:center;padding:20px}
 .lb.open{display:grid}
@@ -328,7 +368,7 @@ footer a{text-underline-offset:4px}
     <a href="#festa">Bolos de festa</a>
     <a href="#almoco">Almoço</a>
     <a href="#visite">Visite</a>
-    <a class="nav-cta" href="#encomenda">Encomendar ↗</a>
+    <a class="nav-cta" href="#encomenda">Encomendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
   </div>
 </div></nav>
 
@@ -340,8 +380,8 @@ footer a{text-underline-offset:4px}
         <span class="script">desde a primeira mordida</span></h1>
       <p class="lead">Folhado crocante, creme leve e morangos fresquinhos. O Mil Folhas artesanal que levou o Bistrô à TV — agora também em porções individuais todos os dias, além de bolos, sobremesas e um almoço que termina, claro, com sobremesa.</p>
       <div class="hero-ctas">
-        <a class="btn btn-dark" href="https://wa.me/5511974690088?text=Oi%2C%20tudo%20bem%3F%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp <span class="arr">✆</span></a>
-        <a class="btn btn-light" href="#individuais">Ver os individuais <span class="arr">↓</span></a>
+        <a class="btn btn-dark" href="https://wa.me/5511974690088?text=Oi%2C%20tudo%20bem%3F%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span></a>
+        <a class="btn btn-light" href="#individuais">Ver os individuais <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 13l7 7 7-7"/></svg></span></a>
       </div>
       <div class="stats">
         <div><b>8,7 <i>mil</i></b><span>apaixonados no Instagram</span></div>
@@ -374,19 +414,19 @@ footer a{text-underline-offset:4px}
   <div class="ind-grid">
     <button class="ind-card rv" data-lb="morango" type="button">
       <span class="ph"><img src="assets/img-03.jpg" alt="Mil Folhas individual de morango com creme" loading="lazy" /><span class="tag red">Todos os dias</span></span>
-      <span class="ind-body"><span><span class="ind-head-num">— nº 01 —</span><h3>Morango <em>com creme</em></h3><p>O clássico da casa em porção individual: folhado crocante, creme leve e um morangão fresco no topo.</p></span><span class="arr">↗</span></span>
+      <span class="ind-body"><span><span class="ind-head-num">— nº 01 —</span><h3>Morango <em>com creme</em></h3><p>O clássico da casa em porção individual: folhado crocante, creme leve e um morangão fresco no topo.</p></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></span>
     </button>
     <button class="ind-card rv" data-lb="pistache" type="button">
       <span class="ph"><img src="assets/img-04.jpg" alt="Mil Folhas individual de pistache com açúcar caindo" loading="lazy" /><span class="tag">Todos os dias</span></span>
-      <span class="ind-body"><span><span class="ind-head-num">— nº 02 —</span><h3><em>Pistache</em></h3><p>Brigadeiro de pistache suave entre camadas super crocantes, finalizado com pistache triturado.</p></span><span class="arr">↗</span></span>
+      <span class="ind-body"><span><span class="ind-head-num">— nº 02 —</span><h3><em>Pistache</em></h3><p>Brigadeiro de pistache suave entre camadas super crocantes, finalizado com pistache triturado.</p></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></span>
     </button>
     <button class="ind-card rv" data-lb="banana" type="button">
       <span class="ph"><img src="assets/img-05.jpg" alt="Mil Folhas individual de banana com doce de leite" loading="lazy" /><span class="tag">Todos os dias</span></span>
-      <span class="ind-body"><span><span class="ind-head-num">— nº 03 —</span><h3>Banana <em>com doce de leite</em></h3><p>Doce de leite cremoso, banana fresquinha e um toque de canela. Conforto em forma de sobremesa.</p></span><span class="arr">↗</span></span>
+      <span class="ind-body"><span><span class="ind-head-num">— nº 03 —</span><h3>Banana <em>com doce de leite</em></h3><p>Doce de leite cremoso, banana fresquinha e um toque de canela. Conforto em forma de sobremesa.</p></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></span>
     </button>
     <button class="ind-card rv" data-lb="merengue" type="button">
       <span class="ph"><img src="assets/img-06.jpg" alt="Taça merengue com morangos, chantilly e suspiros" loading="lazy" /><span class="tag red">A queridinha</span></span>
-      <span class="ind-body"><span><span class="ind-head-num">— nº 04 —</span><h3>Taça <em>Merengue</em></h3><p>Creme leve, suspiros crocantes e morangos frescos montados na taça. Para comer de colher, sem pressa.</p></span><span class="arr">↗</span></span>
+      <span class="ind-body"><span><span class="ind-head-num">— nº 04 —</span><h3>Taça <em>Merengue</em></h3><p>Creme leve, suspiros crocantes e morangos frescos montados na taça. Para comer de colher, sem pressa.</p></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></span>
     </button>
   </div>
 </section>
@@ -399,7 +439,7 @@ footer a{text-underline-offset:4px}
       <h2 class="h-big" style="margin-top:20px">Um nome. <em>Mil</em> camadas de cuidado.</h2>
       <p class="lead" style="margin-top:16px">O Mil Folhas é a razão do nosso nome. Massa folhada assada todos os dias, recheios cremosos feitos na casa e montagem à mão — camada por camada. Para a sua mesa, encomende o inteiro a partir de 1 kg, nos sabores morango com creme, pistache e nas edições especiais de cada temporada, como o natalino com fios de ovos e cerejas.</p>
       <div class="hero-ctas">
-        <a class="btn btn-dark" href="https://wa.me/5511974690088?text=Oi!%20Quero%20encomendar%20um%20Mil%20Folhas%20inteiro%20(a%20partir%20de%201%20kg).%20Pode%20me%20passar%20os%20sabores%20e%20valores%3F" target="_blank" rel="noopener">Encomendar o inteiro <span class="arr">↗</span></a>
+        <a class="btn btn-dark" href="https://wa.me/5511974690088?text=Oi!%20Quero%20encomendar%20um%20Mil%20Folhas%20inteiro%20(a%20partir%20de%201%20kg).%20Pode%20me%20passar%20os%20sabores%20e%20valores%3F" target="_blank" rel="noopener">Encomendar o inteiro <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
       </div>
     </div>
     <div class="duo rv">
@@ -439,7 +479,7 @@ footer a{text-underline-offset:4px}
         <div class="feat"><i>ii.</i><div><h3>Folhas douradas</h3><p>Acabamento metálico personalizado nas cores da sua ocasião.</p></div></div>
         <div class="feat"><i>iii.</i><div><h3>Long Cake</h3><p>O bolo de metro para compartilhar com quem você ama.</p></div></div>
       </div>
-      <div class="hero-ctas"><a class="btn btn-gold" href="https://wa.me/5511974690088?text=Oi!%20Quero%20um%20or%C3%A7amento%20de%20bolo%20de%20festa.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento <span class="arr">↗</span></a></div>
+      <div class="hero-ctas"><a class="btn btn-gold" href="https://wa.me/5511974690088?text=Oi!%20Quero%20um%20or%C3%A7amento%20de%20bolo%20de%20festa.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a></div>
     </div>
     <div class="festa-imgs rv">
       <img src="assets/img-09.jpg" alt="Bolo de chocolate com cereja e folhas douradas" loading="lazy" />
@@ -467,7 +507,7 @@ footer a{text-underline-offset:4px}
         <div class="mi"><b>Feijoada</b><span>com acompanhamentos</span></div>
         <div class="mi"><b>Terça <em>da panqueca</em></b><span>toda semana</span></div>
       </div>
-      <div class="pills"><span class="pill">✿ Nutricionista técnica</span><span class="pill">◷ Café da manhã desde 7h30</span><span class="pill">➤ Delivery no 99Food</span></div>
+      <div class="pills"><span class="pill">✦ Nutricionista técnica</span><span class="pill">✦ Café da manhã desde 7h30</span><span class="pill">✦ Delivery no 99Food</span></div>
     </div>
     <div class="rv">
       <div class="lunch-grid">
@@ -545,7 +585,7 @@ footer a{text-underline-offset:4px}
         </div>
         <label>Para quando?<input name="data" type="date" /></label>
         <label>Quer contar mais algum detalhe?<textarea name="detalhes" placeholder="Ex.: escrever “Parabéns, mãe!” no bolo, retirar às 11h..."></textarea></label>
-        <button class="btn btn-dark" type="submit" style="justify-content:center;width:100%">Enviar pelo WhatsApp <span class="arr">✆</span></button>
+        <button class="btn btn-dark" type="submit" style="justify-content:center;width:100%">Enviar pelo WhatsApp <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span></button>
         <p style="color:var(--ink2);font-size:14px;margin:0;text-align:center;font-weight:300">A gente confirma disponibilidade, valor e horário por lá. Simples assim.</p>
       </form>
     </div>
@@ -557,7 +597,7 @@ footer a{text-underline-offset:4px}
   <div class="sec-head rv">
     <div><span class="label">@bistromilfolhas</span>
     <h2 class="h-big" style="margin-top:20px;font-size:clamp(36px,4.6vw,58px)">Direto do nosso <em>feed</em>.</h2></div>
-    <a class="btn btn-light" href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener">Seguir no Instagram <span class="arr">↗</span></a>
+    <a class="btn btn-light" href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener">Seguir no Instagram <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
   </div>
   <div class="strip" id="strip"></div>
 </div></section>
@@ -573,8 +613,8 @@ footer a{text-underline-offset:4px}
     <div class="visit"><h3><em>Contato</em></h3><p>(11) 97469-0088<br />Telefone e WhatsApp para encomendas</p></div>
   </div>
   <div class="hero-ctas rv" style="justify-content:center">
-    <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Ver.+Narciso+Yague+Guimar%C3%A3es,+786,+Mogi+das+Cruzes,+SP" target="_blank" rel="noopener">Como chegar <span class="arr">↗</span></a>
-    <a class="btn btn-light" href="tel:+5511974690088">Ligar agora <span class="arr">✆</span></a>
+    <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Ver.+Narciso+Yague+Guimar%C3%A3es,+786,+Mogi+das+Cruzes,+SP" target="_blank" rel="noopener">Como chegar <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+    <a class="btn btn-light" href="tel:+5511974690088">Ligar agora <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
   </div>
 </div></section>
 
@@ -585,7 +625,7 @@ footer a{text-underline-offset:4px}
   <a href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener" style="min-height:36px;display:inline-flex;align-items:center">@bistromilfolhas</a>
 </div></footer>
 
-<a class="wa-float" href="https://wa.me/5511974690088?text=Oi!%20Vim%20pelo%20site%20de%20voc%C3%AAs%20e%20quero%20saber%20mais%20sobre%20as%20encomendas." target="_blank" rel="noopener"><span class="dot">✆</span>Encomende agora</a>
+<a class="wa-float" href="https://wa.me/5511974690088?text=Oi!%20Vim%20pelo%20site%20de%20voc%C3%AAs%20e%20quero%20saber%20mais%20sobre%20as%20encomendas." target="_blank" rel="noopener" aria-label="Encomende agora pelo WhatsApp"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="wa-label">Encomende agora</span></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="x" type="button" aria-label="Fechar">✕</button>
@@ -617,7 +657,7 @@ var vitrine=[
 document.getElementById('vitGrid').innerHTML=vitrine.map(function(it){
  return '<article class="item" data-c="'+it.c+'"><div class="ph"><img src="assets/'+it.img+'.jpg" alt="'+it.n+' do Bistrô Mil Folhas" loading="lazy"></div>'+
  '<div class="row"><div>'+(it.b?'<span class="badge">'+it.b+'</span>':'')+'<h3>'+it.n+'</h3><p>'+it.d+'</p></div>'+
- '<a class="arr" aria-label="Pedir '+it.n+' pelo WhatsApp" href="'+wa('Oi, tudo bem? Vi o '+it.n+' aqui no site e fiquei com vontade 😋 Ainda tem dele hoje?')+'" target="_blank" rel="noopener">↗</a></div></article>';
+ '<a class="arr" aria-label="Pedir '+it.n+' pelo WhatsApp" href="'+wa('Oi, tudo bem? Vi o '+it.n+' aqui no site e fiquei com vontade 😋 Ainda tem dele hoje?')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>';
 }).join('');
 document.querySelectorAll('.filters button').forEach(function(b){
  b.addEventListener('click',function(){
