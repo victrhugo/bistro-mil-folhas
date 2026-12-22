@@ -160,7 +160,7 @@ nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 
 /* ——— vitrine ——— */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:11px 20px;min-height:44px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:11px 20px;min-height:44px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .filters button:hover{border-color:var(--gold-line)}
 .filters button.on{background:var(--green);color:#f2ecd9;border-color:var(--green)}
 .vit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px;margin-top:48px}
@@ -172,7 +172,7 @@ nav{position:sticky;top:12px;z-index:60;margin-top:14px}
 .item h3{font-size:25px}
 .item h3 em{font-style:italic}
 .item p{margin:3px 0 0;color:var(--ink2);font-size:15px;line-height:1.55;font-weight:300}
-.item .arr{margin-left:auto;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--gold-line);color:var(--gold);display:grid;place-items:center;text-decoration:none;font-size:15px;transition:all .25s}
+.item .arr{margin-left:auto;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--gold-line);color:var(--gold);display:grid;place-items:center;text-decoration:none;font-size:15px;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .item .arr:hover{background:var(--green);color:#e9d9a8;border-color:var(--green)}
 .badge{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--berry);display:block;margin-bottom:2px}
 @media(max-width:1000px){.vit-grid{grid-template-columns:repeat(2,1fr)}}
@@ -262,7 +262,7 @@ textarea{min-height:88px;resize:vertical}
 .dd-opt.sel .check{display:grid}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
 .size-chip{font:inherit;font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);
-  border-radius:99px;padding:10px 18px;min-height:48px;cursor:pointer;transition:all .2s}
+  border-radius:99px;padding:10px 18px;min-height:48px;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .size-chip:hover{border-color:var(--gold)}
 .size-chip.sel{background:var(--green);border-color:var(--green);color:#f2ecd9}
 .steps{display:grid;gap:0;margin-top:10px}
@@ -354,9 +354,140 @@ footer a{text-underline-offset:4px}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .sec-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+
+/* ——— v6 polish: frontend_design_specialist + motion (Emil) ———
+   Identity kept (sold site): ivory / deep green / gold / berry, arched
+   patisserie-window photos, Cormorant + Pinyon + Jost. White base only,
+   no dark-mode switching (client constraint). Motion: transform/opacity,
+   strong ease-out, UI under 300ms, hover gated to fine pointers,
+   press feedback, gentler reduced-motion variant. */
+:root{
+  --gold-text:#85682c;            /* darker gold: labels pass contrast on ivory */
+  --ink2:#554e38;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+section[id],header[id]{scroll-margin-top:104px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:120;background:var(--green);color:#f2ecd9;
+  padding:12px 20px;border-radius:99px;font-weight:600;text-decoration:none;transition:top .2s var(--ease-out)}
+.skip-link:focus{top:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.label,.ind-head-num,.step .n,.dd-group,footer .f-sub{color:var(--gold-text)}
+.lead,.ind-body p,.item p,.feat p,.step p,.visit p{font-weight:400}
+
+/* tap targets >= 44px */
+.logo{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.nav-cta{min-height:44px}
+.item .arr{width:44px;height:44px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+/* buttons: press feedback, gated hover, named-property transitions only */
+.btn{transition:transform .16s var(--ease-out),box-shadow .2s ease,background-color .2s ease}
+.btn:active,.nav-cta:active,.wa-float:active{transform:scale(.97)}
+.filters button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+.filters button:active,.size-chip:active{transform:scale(.97)}
+.size-chip{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+.item .arr{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+.ind-card{transition:transform .25s var(--ease-out),box-shadow .25s ease}
+.ind-card:active{transform:scale(.99)}
+.ind-card .ph img,.item img,.lunch-grid img,.strip img{transition:transform .6s var(--ease-out)}
+.dd-btn .chev{transition:transform .2s var(--ease-out)}
+input,textarea{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .ind-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .ind-card:hover .ph img{transform:scale(1.045)}
+  .item:hover img,.lunch-grid figure:hover img,.strip a:hover img{transform:scale(1.05)}
+  .marquee:hover .mq-track{animation-play-state:paused}
+}
+@media (hover:none){
+  .btn:hover,.ind-card:hover{transform:none;box-shadow:none}
+  .ind-card:hover .ph img,.item:hover img,.lunch-grid figure:hover img,.strip a:hover img{transform:none}
+}
+
+/* images reserve space (aspect-ratio, no fixed heights / layout shift) */
+.hero-main img{height:auto;aspect-ratio:4/5}
+.hero-inset img{height:auto;aspect-ratio:1/1}
+.ind-card .ph img{height:auto;aspect-ratio:5/4}
+.item img{height:auto;aspect-ratio:1/1.08}
+.duo img{min-height:0;aspect-ratio:3/4}
+.festa-imgs img{height:auto;aspect-ratio:1/1}
+.festa-imgs .wide{height:auto;aspect-ratio:16/8.5}
+.lunch-grid img{height:auto;aspect-ratio:4/3}
+.hist-media img{height:auto;aspect-ratio:16/10}
+.strip img{height:auto;aspect-ratio:1/1}
+
+/* reveal: subtler, one orchestrated stagger in the individuais grid */
+.rv{transform:translateY(16px);transition:opacity .65s ease,transform .65s var(--ease-out)}
+.ind-grid .ind-card:nth-child(2){transition-delay:60ms}
+.ind-grid .ind-card:nth-child(3){transition-delay:120ms}
+.ind-grid .ind-card:nth-child(4){transition-delay:180ms}
+
+/* dropdown + lightbox entrances (transform-origin at the trigger) */
+.dd-list{transform-origin:top center;animation:dd-in .18s var(--ease-out)}
+@keyframes dd-in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.lb.open figure{animation:lb-in .22s var(--ease-out)}
+@keyframes lb-in{from{opacity:0;transform:scale(.96)}}
+
+/* vitrine: 3 cols on tablet, calmer type on small phones */
+@media(max-width:1024px){.vit-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.vit-grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}}
+@media(max-width:520px){
+  .item img{aspect-ratio:1/1.12}
+  .item h3{font-size:21px;line-height:1.12}
+  .item p{font-size:14px;line-height:1.5}
+  .item .row{gap:6px;padding:0 2px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none}
+  .sec-head{flex-direction:column;align-items:flex-start}
+}
+
+/* lunch menu + stats + mini cards on narrow screens */
+@media(max-width:520px){
+  .menu-list .mi{flex-direction:column;gap:1px;padding:14px 2px}
+  .menu-list .mi span{text-align:left}
+  .lunch-grid img{aspect-ratio:4/3}
+  .mini-stats{gap:8px}
+  .mini{padding:14px 12px;border-radius:18px}
+  .mini b{font-size:23px}
+  .mini span{font-size:11.5px;line-height:1.45;display:block}
+}
+@media(max-width:640px){
+  .hero-ctas .btn{font-size:12.5px;letter-spacing:.07em;white-space:nowrap;padding-left:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-right:0}
+  .stats b{font-size:25px}
+  .stats span{font-size:10px;letter-spacing:.08em;line-height:1.5;display:block}
+  .hero-main img{aspect-ratio:4/4.6}
+  .ind-card .ph img{aspect-ratio:5/4.2}
+  .festa-imgs img{aspect-ratio:1/1.05}
+  .duo img{aspect-ratio:3/3.6}
+  .dd-list{max-height:min(58vh,340px)}
+  .wa-float:active{transform:scale(.94)}
+}
+@media(max-width:380px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:44px}
+  .chip{max-width:64%}
+  .vit-grid{gap:24px 10px}
+  .item h3{font-size:19px}
+}
+
+/* reduced motion: gentler, not zero — opacity stays, movement goes */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:opacity .3s ease;transition-delay:0ms!important}
+  .mq-track,.badge-rot svg{animation:none}
+  .dd-list,.lb.open figure{animation-name:fade-only}
+  @keyframes fade-only{from{opacity:0}}
+  .btn:hover,.ind-card:hover{transform:none}
+  .ind-card .ph img,.item img,.lunch-grid img,.strip img{transition:none}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#individuais">Pular para os individuais</a>
 <div class="top-line" aria-hidden="true"></div>
 
 <nav class="wrap"><div class="nav-in">
@@ -390,7 +521,7 @@ footer a{text-underline-offset:4px}
       </div>
     </div>
     <div class="hero-media rv in">
-      <div class="hero-main"><img src="assets/img-01.jpg" alt="Mil Folhas individual de morango com creme, com açúcar polvilhado" /></div>
+      <div class="hero-main"><img src="assets/img-01.jpg" alt="Mil Folhas individual de morango com creme, com açúcar polvilhado" fetchpriority="high" decoding="async" /></div>
       <div class="hero-inset"><img src="assets/img-02.jpg" alt="Mil Folhas individual de pistache" /></div>
       <div class="badge-rot" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">Mil Folhas · Feito à mão · Artesanal · </textPath></text></svg>
@@ -458,10 +589,10 @@ footer a{text-underline-offset:4px}
       <h2 class="h-big" style="margin-top:20px">Escolha a sua <em>fatia</em>.</h2>
     </div>
     <div class="filters" role="group" aria-label="Filtrar vitrine">
-      <button type="button" class="on" data-f="all">Todos</button>
-      <button type="button" data-f="choco">Chocolate</button>
-      <button type="button" data-f="fruta">Frutas &amp; cremes</button>
-      <button type="button" data-f="classico">Clássicos</button>
+      <button type="button" class="on" data-f="all" aria-pressed="true">Todos</button>
+      <button type="button" data-f="choco" aria-pressed="false">Chocolate</button>
+      <button type="button" data-f="fruta" aria-pressed="false">Frutas &amp; cremes</button>
+      <button type="button" data-f="classico" aria-pressed="false">Clássicos</button>
     </div>
   </div>
   <div class="vit-grid" id="vitGrid"></div>
@@ -623,7 +754,7 @@ footer a{text-underline-offset:4px}
   <span class="script">Bistrô Mil Folhas</span>
   <span class="f-sub">Confeitaria artesanal · Mogi das Cruzes</span>
   <span>Almoço &amp; doces · Seg a sex, 7h30–17h · Av. Ver. Narciso Yague Guimarães, 786</span>
-  <a href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener" style="min-height:36px;display:inline-flex;align-items:center">@bistromilfolhas</a>
+  <a href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center">@bistromilfolhas</a>
 </div></footer>
 
 <a class="wa-float" href="https://wa.me/5511932124688?text=Oi!%20Vim%20pelo%20site%20de%20voc%C3%AAs%20e%20quero%20saber%20mais%20sobre%20as%20encomendas." target="_blank" rel="noopener" aria-label="Encomende agora pelo WhatsApp"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="wa-label">Encomende agora</span></a>
@@ -656,20 +787,20 @@ var vitrine=[
  {n:'Diplomata inteiro',d:'Para aniversários: equilíbrio, textura e sabor.',img:'img-24',c:'fruta'}
 ];
 document.getElementById('vitGrid').innerHTML=vitrine.map(function(it){
- return '<article class="item" data-c="'+it.c+'"><div class="ph"><img src="assets/'+it.img+'.jpg" alt="'+it.n+' do Bistrô Mil Folhas" loading="lazy"></div>'+
+ return '<article class="item" data-c="'+it.c+'"><div class="ph"><img src="assets/'+it.img+'.jpg" alt="'+it.n+' do Bistrô Mil Folhas" loading="lazy" decoding="async"></div>'+
  '<div class="row"><div>'+(it.b?'<span class="badge">'+it.b+'</span>':'')+'<h3>'+it.n+'</h3><p>'+it.d+'</p></div>'+
  '<a class="arr" aria-label="Pedir '+it.n+' pelo WhatsApp" href="'+wa('Oi, tudo bem? Vi o '+it.n+' aqui no site e fiquei com vontade 😋 Ainda tem dele hoje?')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>';
 }).join('');
 document.querySelectorAll('.filters button').forEach(function(b){
  b.addEventListener('click',function(){
-  document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x===b);});
+  document.querySelectorAll('.filters button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
   var f=b.dataset.f;
   document.querySelectorAll('#vitGrid .item').forEach(function(el){el.classList.toggle('out',f!=='all'&&el.dataset.c!==f);});
  });
 });
 var strip=['assets/img-03.jpg','assets/img-21.jpg','assets/img-22.jpg','assets/img-23.jpg','assets/img-24.jpg','assets/img-04.jpg','assets/img-25.jpg','assets/img-26.jpg','assets/img-27.jpg','assets/img-11.jpg','assets/img-14.jpg','assets/img-28.jpg'];
 document.getElementById('strip').innerHTML=strip.map(function(s){
- return '<a href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener"><img src="'+s+'" alt="Foto do Instagram do Bistrô Mil Folhas"></a>';
+ return '<a href="https://www.instagram.com/bistromilfolhas/" target="_blank" rel="noopener" aria-label="Ver o Instagram do Bistrô Mil Folhas"><img src="'+s+'" alt="Foto do Instagram do Bistrô Mil Folhas" loading="lazy" decoding="async"></a>';
 }).join('');
 var galleries={
  morango:[['assets/img-03.jpg','Mil Folhas individual de morango com creme'],['assets/img-01.jpg','Mil Folhas de morango com açúcar polvilhado']],
@@ -687,14 +818,16 @@ var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCa
 function showLb(){lbImg.src=cur[idx][0];lbImg.alt=cur[idx][1];lbCap.textContent=cur[idx][1];
  lb.querySelector('.prev').style.display=cur.length>1?'block':'none';
  lb.querySelector('.next').style.display=cur.length>1?'block':'none';}
+var lbReturn=null;
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(lbReturn)lbReturn.focus();}
 document.querySelectorAll('[data-lb]').forEach(function(el){
- el.addEventListener('click',function(){cur=galleries[el.dataset.lb]||[];idx=0;if(cur.length){showLb();lb.classList.add('open');}});
+ el.addEventListener('click',function(){cur=galleries[el.dataset.lb]||[];idx=0;if(cur.length){lbReturn=el;showLb();lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus();}});
 });
-lb.querySelector('.x').addEventListener('click',function(){lb.classList.remove('open');});
+lb.querySelector('.x').addEventListener('click',closeLb);
 lb.querySelector('.prev').addEventListener('click',function(){idx=(idx-1+cur.length)%cur.length;showLb();});
 lb.querySelector('.next').addEventListener('click',function(){idx=(idx+1)%cur.length;showLb();});
-lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight'&&cur.length>1){idx=(idx+1)%cur.length;showLb();}if(e.key==='ArrowLeft'&&cur.length>1){idx=(idx-1+cur.length)%cur.length;showLb();}});
 var produtos=[
  {g:'Individuais · todos os dias na vitrine',itens:[
   ['Mil Folhas individual de morango com creme','assets/img-03.jpg','O clássico da casa, em porção individual'],
